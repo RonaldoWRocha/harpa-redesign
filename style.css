@@ -345,3 +345,37 @@ html{scroll-padding-top:84px}
   .quote-grid figcaption{grid-template-columns:48px minmax(0,1fr);gap:10px}
   .quote-grid figcaption img{width:48px;height:48px}
 }
+
+/* Offline contact uses the official Harpa contact channels. */
+.support-widget{
+  position:fixed;z-index:3;inset:auto max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) auto;
+  border:0;
+}
+.support-widget summary{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  min-height:44px;padding:9px 14px;border:1px solid #a8c4d94d;border-radius:7px;
+  background:#142e47;color:#fff;font-size:.86rem;font-weight:700;
+  box-shadow:0 5px 18px #0c20353d;
+}
+.support-widget summary:hover{background:#214764}
+.support-widget summary::after{display:none}
+.support-icon{
+  position:relative;width:16px;height:12px;border:1.5px solid currentColor;border-radius:3px;
+}
+.support-icon::after{
+  content:"";position:absolute;left:3px;bottom:-4px;
+  height:5px;width:5px;border-left:1.5px solid currentColor;transform:skewY(-32deg);
+}
+.support-panel{
+  position:absolute;bottom:calc(100% + 10px);right:0;
+  width:min(315px,calc(100vw - 28px));padding:19px;
+  border:1px solid var(--line);border-radius:9px;background:white;
+  box-shadow:0 10px 36px #0c20352b;
+}
+.support-panel h2{font:750 1.15rem/1.2 system-ui,sans-serif;letter-spacing:-.02em}
+.support-panel p{margin:8px 0 12px;color:var(--muted);font-size:.94rem}
+.support-action{background:#142e47;color:white;width:100%;min-height:44px}
+.support-action:hover{background:#214764}
+.support-email{display:block;margin-top:10px;color:#174d74;font-size:.9rem;overflow-wrap:anywhere}
+.support-email:hover{text-decoration:underline}
+body:has(.support-widget) footer{padding-bottom:78px}
