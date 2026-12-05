@@ -333,3 +333,15 @@ html{scroll-padding-top:84px}
 }
 .quote-grid figcaption strong{display:block;font-size:.96rem;color:var(--ink)}
 .quote-grid figcaption span{line-height:1.35}
+
+
+.quotes .shell{max-width:1240px}
+.quote-grid figure{min-width:0}
+.quote-grid blockquote{font-size:clamp(1.05rem,1.4vw,1.22rem);line-height:1.52}
+@media(max-width:680px){
+  .quote-grid{margin-top:20px}
+  .quote-grid figure{gap:18px;border-radius:8px}
+  .quote-grid blockquote{font-size:1.1rem}
+  .quote-grid figcaption{grid-template-columns:48px minmax(0,1fr);gap:10px}
+  .quote-grid figcaption img{width:48px;height:48px}
+}

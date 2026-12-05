@@ -54,7 +54,7 @@ if (!reducedMotion.matches && 'IntersectionObserver' in window && document.query
 for (const carousel of document.querySelectorAll('[data-carousel]')) {
   const track = carousel.querySelector('[data-track]');
   const isQuoteCarousel = track.id === 'quote-track';
-  const delay = isQuoteCarousel ? 8500 : 3100;
+  const delay = isQuoteCarousel ? 7000 : 3100;
   const originalQuotes = isQuoteCarousel ? [...track.children] : [];
   const repeatedQuotes = originalQuotes.map((quote) => {
     const copy = quote.cloneNode(true);
@@ -99,7 +99,7 @@ for (const carousel of document.querySelectorAll('[data-carousel]')) {
   }
 
   carousel.addEventListener('pointerenter', (event) => {
-    if (event.pointerType !== 'mouse') return;
+    if (isQuoteCarousel || event.pointerType !== 'mouse') return;
     hovered = true;
     schedule();
   });
