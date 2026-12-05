@@ -102,3 +102,12 @@ for (const carousel of document.querySelectorAll('[data-carousel]')) {
     observer.observe(track);
   }
 }
+
+const header = document.querySelector('.header');
+function updateHeader() {
+  header.classList.toggle('is-scrolled', window.scrollY > 24);
+}
+
+window.addEventListener('scroll', updateHeader, { passive: true });
+window.addEventListener('pageshow', updateHeader);
+updateHeader();

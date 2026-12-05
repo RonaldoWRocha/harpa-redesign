@@ -24,7 +24,6 @@ button{font:inherit}
 .head{min-height:80px;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .brand{display:inline-flex;gap:13px;align-items:center;flex-shrink:0;border-radius:5px;color:#f5fbff;text-decoration:none}
 .brand img{width:53px;height:55px;object-fit:contain}
-.brand span{border-left:1px solid #a0c6db52;padding:3px 0 3px 13px;color:#e5f1f8;font-size:.82rem;line-height:1.25;font-weight:600;letter-spacing:.025em}
 .head nav{display:flex;align-items:center;gap:clamp(7px,1.15vw,18px);font-weight:600;font-size:.92rem}
 .toggle{display:none}
 .button{min-height:48px;display:inline-flex;align-items:center;justify-content:center;padding:10px 18px;border:1px solid transparent;border-radius:5px;font-size:.94rem;font-weight:750;text-align:center;line-height:1.3}
@@ -277,6 +276,34 @@ h2{font-family:Georgia,serif;font-weight:500;letter-spacing:-.05em}
 }
 @media(max-width:680px){
   .brand img{width:43px;height:48px}
-  .brand span{font-size:.79rem}
   .page-hero h1{max-width:none;text-wrap:balance}
 }
+
+
+/* The original Harpa mark changes with the sticky header. */
+html{scroll-padding-top:84px}
+.header{
+  position:sticky;top:0;z-index:4;
+  transition:background-color .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+.header .brand{display:grid;place-items:center}
+.header .brand img{grid-area:1/1;width:60px;height:58px;transition:opacity .2s ease}
+.header .brand-blue,.header.is-scrolled .brand-light{opacity:0}
+.header.is-scrolled .brand-blue{opacity:1}
+.header.is-scrolled{
+  color:var(--ink);background:#fff;border-color:#d9e5ee;
+  box-shadow:0 6px 24px #0c203512;
+}
+.header.is-scrolled nav>a:not(.button){color:var(--ink)}
+.header.is-scrolled nav>a:not(.button):is(:hover,:focus-visible){color:#135483;background:#edf5f9}
+.header.is-scrolled nav>.button{color:#fff;background:#113752;border-color:#113752}
+.header.is-scrolled nav>.button:hover{background:#1b4e70;border-color:#1b4e70}
+@media(max-width:1150px){
+  html{scroll-padding-top:74px}
+  .header .brand img{width:54px;height:52px}
+  .header.is-scrolled .toggle{color:var(--ink);border-color:#c8d8e3;background:#f4f8fb}
+  .header.is-scrolled .toggle:is(:hover,[aria-expanded="true"]){background:#e4f0f7}
+  .header.is-scrolled nav.open{border-color:#dce7ef}
+  .head nav.open{max-height:calc(100dvh - 72px);overflow-y:auto}
+}
+@media(prefers-reduced-motion:reduce){.header,.header .brand img{transition:none}}
