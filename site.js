@@ -53,47 +53,35 @@ if (!reducedMotion.matches && 'IntersectionObserver' in window && document.query
 
 for (const carousel of document.querySelectorAll('[data-carousel]')) {
   const track = carousel.querySelector('[data-track]');
-  const previous = carousel.querySelector('[data-prev]');
-  const next = carousel.querySelector('[data-next]');
-  const play = carousel.querySelector('[data-play]');
   const delay = track.id === 'quote-track' ? 8500 : 3100;
   let visible = false;
   let hovered = false;
-  let paused = false;
   let timer;
 
-  function updateControls() {
-    previous.disabled = track.scrollLeft <= 2;
-    next.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 2;
-  }
+  function advance() {
+    const lastPosition = track.scrollWidth - track.clientWidth;
+    if (lastPosition <= 2) return;
+    if (track.scrollLeft >= lastPosition - 2) {
+      track.scrollTo({ left: 0, behavior: 'smooth' });
+      return;
+    }
 
-  function step(direction) {
-    const item = track.firstElementChild;
+    const itemWidth = track.firstElementChild.getBoundingClientRect().width;
     const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-    const distance = item.getBoundingClientRect().width + gap;
-    track.scrollBy({ left: distance * direction, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+    track.scrollBy({ left: itemWidth + gap, behavior: 'smooth' });
   }
 
   function schedule() {
     clearTimeout(timer);
-    if (paused || hovered || !visible || reducedMotion.matches || document.hidden ||
+    if (!visible || hovered || reducedMotion.matches || document.hidden ||
         carousel.contains(document.activeElement)) return;
 
     timer = setTimeout(() => {
-      if (next.disabled) track.scrollTo({ left: 0, behavior: 'smooth' });
-      else step(1);
+      advance();
       schedule();
     }, delay);
   }
 
-  previous.addEventListener('click', () => { step(-1); schedule(); });
-  next.addEventListener('click', () => { step(1); schedule(); });
-  play.addEventListener('click', () => {
-    paused = !paused;
-    play.textContent = paused ? '▶' : 'Ⅱ';
-    play.setAttribute('aria-label', paused ? 'Retomar rotação automática' : 'Pausar rotação automática');
-    schedule();
-  });
   carousel.addEventListener('pointerenter', (event) => {
     if (event.pointerType !== 'mouse') return;
     hovered = true;
@@ -102,21 +90,15 @@ for (const carousel of document.querySelectorAll('[data-carousel]')) {
   carousel.addEventListener('pointerleave', () => { hovered = false; schedule(); });
   carousel.addEventListener('focusin', schedule);
   carousel.addEventListener('focusout', () => requestAnimationFrame(schedule));
-  track.addEventListener('scroll', updateControls, { passive: true });
   track.addEventListener('pointerdown', schedule, { passive: true });
-  window.addEventListener('resize', updateControls);
   document.addEventListener('visibilitychange', schedule);
-  function applyMotionPreference() {
-    play.hidden = reducedMotion.matches;
-    schedule();
-  }
-  reducedMotion.addEventListener('change', applyMotionPreference);
+  reducedMotion.addEventListener('change', schedule);
 
-  const observer = new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    schedule();
-  }, { threshold: 0.25 });
-  observer.observe(track);
-  updateControls();
-  applyMotionPreference();
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      schedule();
+    }, { threshold: 0.25 });
+    observer.observe(track);
+  }
 }
