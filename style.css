@@ -307,3 +307,27 @@ html{scroll-padding-top:84px}
   .head nav.open{max-height:calc(100dvh - 72px);overflow-y:auto}
 }
 @media(prefers-reduced-motion:reduce){.header,.header .brand img{transition:none}}
+
+.quote-grid figure{
+  position:relative;
+  gap:22px;
+  border-top:1px solid var(--line);
+  border-radius:10px;
+  padding-top:clamp(24px,4vw,40px);
+}
+.quote-grid figure::before{
+  content:"";
+  position:absolute;top:0;left:clamp(20px,3vw,35px);
+  width:2.75rem;height:3px;border-radius:0 0 3px 3px;background:#80adca;
+}
+.quote-grid figcaption{
+  display:grid;grid-template-columns:56px minmax(0,1fr);
+  align-items:center;gap:12px;
+  padding-top:16px;border-top:1px solid var(--line);
+}
+.quote-grid figcaption img{
+  display:block;width:56px;height:56px;object-fit:cover;
+  border-radius:50%;border:1px solid var(--line);background:var(--fog);
+}
+.quote-grid figcaption strong{display:block;font-size:.96rem;color:var(--ink)}
+.quote-grid figcaption span{line-height:1.35}
