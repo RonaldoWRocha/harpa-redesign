@@ -53,21 +53,37 @@ if (!reducedMotion.matches && 'IntersectionObserver' in window && document.query
 
 for (const carousel of document.querySelectorAll('[data-carousel]')) {
   const track = carousel.querySelector('[data-track]');
-  const delay = track.id === 'quote-track' ? 8500 : 3100;
+  const isQuoteCarousel = track.id === 'quote-track';
+  const delay = isQuoteCarousel ? 8500 : 3100;
+  const originalQuotes = isQuoteCarousel ? [...track.children] : [];
+  const repeatedQuotes = originalQuotes.map((quote) => {
+    const copy = quote.cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true');
+    return copy;
+  });
   let visible = false;
   let hovered = false;
   let timer;
 
   function advance() {
+    const firstItem = track.firstElementChild;
     const lastPosition = track.scrollWidth - track.clientWidth;
     if (lastPosition <= 2) return;
-    if (track.scrollLeft >= lastPosition - 2) {
+
+    const itemWidth = firstItem.getBoundingClientRect().width;
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    if (isQuoteCarousel) {
+      const loopStart = repeatedQuotes[0].getBoundingClientRect().left -
+        firstItem.getBoundingClientRect().left;
+      if (track.scrollLeft >= loopStart - 2) {
+        // The repeated and original cards line up, so this reset is invisible.
+        track.scrollTo({ left: 0, behavior: 'instant' });
+      }
+    } else if (track.scrollLeft >= lastPosition - 2) {
       track.scrollTo({ left: 0, behavior: 'smooth' });
       return;
     }
 
-    const itemWidth = track.firstElementChild.getBoundingClientRect().width;
-    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
     track.scrollBy({ left: itemWidth + gap, behavior: 'smooth' });
   }
 
@@ -92,7 +108,16 @@ for (const carousel of document.querySelectorAll('[data-carousel]')) {
   carousel.addEventListener('focusout', () => requestAnimationFrame(schedule));
   track.addEventListener('pointerdown', schedule, { passive: true });
   document.addEventListener('visibilitychange', schedule);
-  reducedMotion.addEventListener('change', schedule);
+  function syncMotion() {
+    if (isQuoteCarousel) {
+      if (reducedMotion.matches) repeatedQuotes.forEach((copy) => copy.remove());
+      else if (!repeatedQuotes[0].parentNode) track.append(...repeatedQuotes);
+    }
+    schedule();
+  }
+
+  reducedMotion.addEventListener('change', syncMotion);
+  syncMotion();
 
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(([entry]) => {
